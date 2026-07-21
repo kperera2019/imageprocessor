@@ -38,7 +38,7 @@ public class Kernel {
     }
 
     public static void main(String[] args) {
-        System.out.println("Hello world. place");
+        System.out.println("Hello world. placeholder.");
     }
 
 }

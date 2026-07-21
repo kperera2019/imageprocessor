@@ -8,13 +8,16 @@
 import java.awt.*;
 import java.awt.image.BufferedImage;
 
-import java.io.*;
+
+import java.util.Scanner;
 
 import javax.imageio.ImageIO;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.WindowConstants;
+import java.io.*;
+
 
 public class GrayImage {
     private final int width;
@@ -129,11 +132,27 @@ public class GrayImage {
     }
 
 
+    public void displayGrayImage(String title){ 
+        BufferedImage bufimg = this.makeBufferedImage();
 
-    static public void main(String args[]) throws Exception {
+        JFrame frame= new JFrame();
+        frame.setTitle(title);
+        frame.setSize(bufimg.getWidth(), bufimg.getHeight());
+        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        JLabel label=new JLabel();
+        label.setIcon(new ImageIcon(bufimg));
+        frame.getContentPane().add(label,BorderLayout.CENTER);
+        frame.setLocationRelativeTo(null);
+        frame.pack();
+        frame.setVisible(true);
+    }
+
+
+    public static void main(String args[]) throws Exception {
       try {
-        File input = new File("bwframe_8b.png");
-        BufferedImage image = ImageIO.read(input);
+        FileLoader input = new FileLoader();
+        File loader = input.FileLoader();
+        BufferedImage image = ImageIO.read(loader);
 
         GrayImage test = new GrayImage(image);
 
@@ -144,16 +163,7 @@ public class GrayImage {
         test.generateHist();
 
         BufferedImage resampled = test.makeBufferedImage();
-        JFrame frame=new JFrame();
-        frame.setTitle("stained_image");
-        frame.setSize(resampled.getWidth(), resampled.getHeight());
-        frame.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        JLabel label=new JLabel();
-        label.setIcon(new ImageIcon(resampled));
-        frame.getContentPane().add(label,BorderLayout.CENTER);
-        frame.setLocationRelativeTo(null);
-        frame.pack();
-        frame.setVisible(true);
+        test.displayGrayImage("resampled");
 
         File output = new File("output_test.png");
         ImageIO.write(resampled, "png", output);
@@ -169,19 +179,8 @@ public class GrayImage {
 
         // Apply it to your image
         GrayImage convolvedImage = test.convolution(sharpKernel);
-        BufferedImage kndld = convolvedImage.makeBufferedImage();
-
-        JFrame nframe= new JFrame();
-        nframe.setTitle("sharpened image");
-        nframe.setSize(kndld.getWidth(), kndld.getHeight());
-        nframe.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
-        JLabel nlabel=new JLabel();
-        nlabel.setIcon(new ImageIcon(kndld));
-        nframe.getContentPane().add(nlabel,BorderLayout.CENTER);
-        nframe.setLocationRelativeTo(null);
-        nframe.pack();
-        nframe.setVisible(true);
-
+        convolvedImage.displayGrayImage("sharpened");
+  
          
 
       } catch (Exception e) {
