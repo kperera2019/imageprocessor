@@ -143,10 +143,6 @@ public class GrayImage {
 
         test.generateHist();
 
-
-
-        Kernel knl;
-
         BufferedImage resampled = test.makeBufferedImage();
         JFrame frame=new JFrame();
         frame.setTitle("stained_image");
@@ -162,6 +158,29 @@ public class GrayImage {
         File output = new File("output_test.png");
         ImageIO.write(resampled, "png", output);
         System.out.println("Image saved successfully!");
+
+
+        float[] kernelData = {
+            0, -1,  0,
+            -1,  5, -1,
+            0, -1,  0
+        };
+        Kernel sharpKernel = new Kernel(3, 3, kernelData);
+
+        // Apply it to your image
+        GrayImage convolvedImage = test.convolution(sharpKernel);
+        BufferedImage kndld = convolvedImage.makeBufferedImage();
+
+        JFrame nframe= new JFrame();
+        nframe.setTitle("sharpened image");
+        nframe.setSize(kndld.getWidth(), kndld.getHeight());
+        nframe.setDefaultCloseOperation(WindowConstants.EXIT_ON_CLOSE);
+        JLabel nlabel=new JLabel();
+        nlabel.setIcon(new ImageIcon(kndld));
+        nframe.getContentPane().add(nlabel,BorderLayout.CENTER);
+        nframe.setLocationRelativeTo(null);
+        nframe.pack();
+        nframe.setVisible(true);
 
          
 
