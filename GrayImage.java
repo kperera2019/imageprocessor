@@ -19,18 +19,18 @@ import javax.swing.WindowConstants;
 public class GrayImage {
     private final int width;
     private final int height;
-    byte[] pixels;
+    int[] pixels;
     
 
     public GrayImage(BufferedImage image) {
         this.width = image.getWidth();
         this.height = image.getHeight();
-        this.pixels = new byte[width*height];
+        this.pixels = new int[width*height];
 
         for (int y = 0; y < height; y++) {
             for(int x = 0; x < width; x++) {
                 int value = image.getRaster().getSample(x, y, 0);
-                this.pixels[y* this.width+x] = (byte) value;
+                this.pixels[y* this.width+x] = value;
             }
         }
     }
@@ -39,10 +39,10 @@ public class GrayImage {
     public GrayImage(int width, int height) {
         this.width = width;
         this.height = height;
-        this.pixels = new byte[width*height];
+        this.pixels = new int[width*height];
     }
 
-     public GrayImage(int width, int height, byte[] pixels) {
+     public GrayImage(int width, int height, int[] pixels) {
         this.width = width;
         this.height = height;
         this.pixels = pixels;
@@ -51,11 +51,11 @@ public class GrayImage {
 
 
     public int get(int x, int y) {
-        return pixels[y*width + x] & 0xFF;
+        return pixels[y*width + x];
     }
 
     public int get(int index) {
-        int length = this.pixels.length;
+        
         //remember index = y*width+x
         //which means.... 
         int x = index % this.width;
@@ -65,7 +65,7 @@ public class GrayImage {
     }
 
     public void set(int x, int y, int value) {
-        pixels[y*width + x] = (byte)value;
+        pixels[y*width + x] = value;
     }
 
     public int[] histogram() {
@@ -101,7 +101,7 @@ public class GrayImage {
         for(int x = 0; x < this.width; x++) {
             for(int y = 0; y < this.height; y++) {
                 int pix = get(x,y);
-                resample.setRGB(x,y,pix);
+                resample.getRaster().setSample(x,y,0,pix);
             }
         }
         return resample; 
@@ -112,14 +112,13 @@ public class GrayImage {
 
     public GrayImage convolution(Kernel knl) {
         //assume kernel is already ready to go. 
-        byte[] convolvedarray = new byte[this.pixels.length];
+        int[] convolvedarray = new int[this.pixels.length];
         for(int i = 0; i < this.pixels.length - knl.kernel.length + 1; i++){
             float sum = 0;
             for(int j = 0; j < knl.kernel.length; j++) {
                 sum += get(i+j)*knl.get(j);
             }
-            convolvedarray[i] = (byte)sum;
-            convolvedarray[i] = (byte) Math.clamp(sum,0,255);
+            convolvedarray[i] = (int)Math.clamp(sum,0,255);
             
         }
 
