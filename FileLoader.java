@@ -13,8 +13,7 @@ public class FileLoader {
 
             if(result == JFileChooser.APPROVE_OPTION) {
                 File selectedFile = new File(filechooser.getSelectedFile().getAbsolutePath());
-                System.out.println("Loading from...");
-                System.out.println(selectedFile.getAbsolutePath());
+                System.out.println("Loading from..." + selectedFile.getAbsolutePath());
                 return selectedFile;
             }
 
