@@ -22,7 +22,6 @@ import java.io.*;
 public class GrayImage {
     private final int width;
     private final int height;
-    int[] pixels;
     
 
     public GrayImage(BufferedImage image) {
@@ -91,9 +90,9 @@ public class GrayImage {
            
          }
 
-         int totpx = this.width*this.height;
-         System.out.println("Total pixels are " + totpx);
-         System.out.println("Total pixels in histogram are " + total);
+        int totpx = this.width*this.height;
+        System.out.println("Total pixels are " + totpx);
+        System.out.println("Total pixels in histogram are " + total);
     }
 
 
